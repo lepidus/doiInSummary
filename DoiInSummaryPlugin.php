@@ -22,7 +22,7 @@ class DoiInSummaryPlugin extends GenericPlugin
 
         if ($success && $this->getEnabled($mainContextId)) {
             Hook::add('Templates::Issue::Issue::Article', $this->addDoiToArticleSummary(...));
-            Hook::add('TemplateManager::display', $this->addDoiStyleSheet(...));
+            Hook::add('TemplateManager::display', $this->addFrontendAssets(...));
 
             $this->addLocaleData();
         }
@@ -65,19 +65,15 @@ class DoiInSummaryPlugin extends GenericPlugin
         return $doiUrl ?: null;
     }
 
-    private function addDoiStyleSheet(string $hookName, array $args): bool
+    private function addFrontendAssets(string $hookName, array $args): bool
     {
         $templateMgr = $args[0];
         $request = Application::get()->getRequest();
-        $url = $request->getBaseUrl() . '/' . $this->getPluginPath() . '/styles/doi.css';
+        $pluginUrl = $request->getBaseUrl() . '/' . $this->getPluginPath();
+        $options = ['contexts' => ['frontend']];
 
-        $templateMgr->addStyleSheet(
-            'doiCSS',
-            $url,
-            [
-                'contexts' => ['frontend'],
-            ]
-        );
+        $templateMgr->addStyleSheet('doiCSS', $pluginUrl . '/styles/doi.css', $options);
+        $templateMgr->addJavaScript('doiInSummary', $pluginUrl . '/js/doiInSummary.js', $options);
 
         return false;
     }

@@ -17,6 +17,7 @@ describe('DOI In TOC plugin tests', function () {
         cy.get('.doiListPanel .listPanel__item:contains(' + title + ') button:contains(Save)').click();
 
         cy.visit('/index.php/publicknowledge/en');
-        cy.get('.obj_article_summary:contains(' + title + ') .doiInSummary a').contains('10.1234/a6f4l3').and('have.attr', 'href', 'https://doi.org/10.1234/a6f4l3');
+        cy.get('script[src*="/doiInSummary/js/doiInSummary.js"]').should('have.length', 1);
+        cy.get('.obj_article_summary:contains(' + title + ') .title + .doiInSummary a').contains('10.1234/a6f4l3').and('have.attr', 'href', 'https://doi.org/10.1234/a6f4l3');
     });
 })
