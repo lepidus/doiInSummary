@@ -4,7 +4,7 @@
         {translate key="semicolon" label=$translatedDOI}
     </strong>
     <a href="{$doiUrl|escape}">
-        {$doiUrl}
+        {$doiUrl|escape}
     </a>
 </div>
 
