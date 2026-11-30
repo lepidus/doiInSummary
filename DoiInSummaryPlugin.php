@@ -11,7 +11,6 @@ namespace APP\plugins\generic\doiInSummary;
 
 use APP\core\Application;
 use APP\submission\Submission;
-use APP\template\TemplateManager;
 use PKP\plugins\GenericPlugin;
 use PKP\plugins\Hook;
 
@@ -23,9 +22,9 @@ class DoiInSummaryPlugin extends GenericPlugin
 
         if ($success && $this->getEnabled($mainContextId)) {
             Hook::add('Templates::Issue::Issue::Article', $this->addDoiToArticleSummary(...));
+            Hook::add('TemplateManager::display', $this->addFrontendAssets(...));
 
             $this->addLocaleData();
-            $this->addDoiStyleSheet();
         }
 
         return $success;
@@ -66,18 +65,16 @@ class DoiInSummaryPlugin extends GenericPlugin
         return $doiUrl ?: null;
     }
 
-    private function addDoiStyleSheet(): void
+    private function addFrontendAssets(string $hookName, array $args): bool
     {
+        $templateMgr = $args[0];
         $request = Application::get()->getRequest();
-        $templateMgr = TemplateManager::getManager($request);
-        $url = $request->getBaseUrl() . '/' . $this->getPluginPath() . '/styles/doi.css';
+        $pluginUrl = $request->getBaseUrl() . '/' . $this->getPluginPath();
+        $options = ['contexts' => ['frontend']];
 
-        $templateMgr->addStyleSheet(
-            'doiCSS',
-            $url,
-            [
-                'contexts' => ['frontend'],
-            ]
-        );
+        $templateMgr->addStyleSheet('doiCSS', $pluginUrl . '/styles/doi.css', $options);
+        $templateMgr->addJavaScript('doiInSummary', $pluginUrl . '/js/doiInSummary.js', $options);
+
+        return false;
     }
 }
