@@ -9,8 +9,8 @@
 <version>
 	<application>doiInSummary</application>
 	<type>plugins.generic</type>
-	<release>3.0.0.0</release>
-	<date>2026-08-20</date>
+	<release>3.0.1.0</release>
+	<date>2026-11-30</date>
 	<lazy-load>1</lazy-load>
 	<class>DoiInSummaryPlugin</class>
 </version>
